@@ -135,7 +135,7 @@ export default function AircraftDossier({ airplane }: { airplane: any }) {
           </div>
         </div>
         <figure className="dossier-photo">
-          <img src="/images/mas-777.jpg" alt="9M-MRO, the Malaysia Airlines Boeing 777-200ER involved, photographed in 2013" />
+          <img src={`${import.meta.env.BASE_URL || './'}images/mas-777.jpg`} alt="9M-MRO, the Malaysia Airlines Boeing 777-200ER involved, photographed in 2013" />
           <figcaption>9M-MRO, photographed in 2013. <a href="https://commons.wikimedia.org/wiki/File:MAS_plane.jpg" target="_blank" rel="noopener noreferrer">Ohconfucius / Wikimedia Commons</a>, CC BY-SA 2.0 (cropped, colour-graded).</figcaption>
         </figure>
       </div>

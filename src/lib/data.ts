@@ -59,8 +59,14 @@ export interface AtlasData {
   excludedItems: any[];
 }
 
+const ASSET_BASE = import.meta.env.BASE_URL || './';
+
+function assetUrl(path: string): string {
+  return `${ASSET_BASE}${path.replace(/^\/+/, '')}`;
+}
+
 async function getJson<T = any>(path: string): Promise<T> {
-  const res = await fetch(path);
+  const res = await fetch(assetUrl(path));
   if (!res.ok) throw new Error(`Failed to load ${path}: HTTP ${res.status}`);
   return (await res.json()) as T;
 }
@@ -73,37 +79,37 @@ export async function loadAtlasData(): Promise<AtlasData> {
     debrisCatalogue, debrisImages, visibilitySummary, driftBuoys,
     crashSites, crashContext, crashData,
   ] = await Promise.all([
-    getJson<FlightEventsFile>('/data/flight-events.json'),
-    getJson<GeoCollection>('/data/radar-traced.geojson'),
-    getJson<GeoCollection>('/data/handshake-arcs.geojson'),
-    getJson<GeoCollection>('/data/arc7.geojson'),
-    getJson<GeoCollection>('/data/arc7-band.geojson'),
-    getJson<GeoCollection>('/data/inmarsat-3f1.geojson'),
-    getJson<GeoCollection>('/data/atsb-coverage.geojson'),
-    getJson<GeoCollection>('/data/oi-2018-coverage.geojson'),
-    getJson<GeoCollection>('/data/oi-2018-sites.geojson'),
-    getJson<GeoCollection>('/data/oi-2025-zone.geojson'),
-    getJson<GeoCollection>('/data/estimates-official.geojson'),
-    getJson<GeoCollection>('/data/estimates-independent.geojson'),
-    getJson<GeoCollection>('/data/debris.geojson'),
-    getJson<GeoCollection>('/data/debris-excluded.geojson'),
-    getJson<GeoCollection>('/data/debris-uncertainty.geojson'),
-    getJson<GeoCollection>('/data/drift-paths.geojson'),
-    getJson<GeoCollection>('/data/ocean-currents.geojson'),
-    getJson<GeoCollection>('/data/sea-state-2014.geojson'),
-    getJson<GeoCollection>('/data/visibility-2014.geojson'),
-    getJson<GeoCollection>('/data/radars-2014.geojson'),
-    getJson<GeoCollection>('/data/pings-2014.geojson'),
-    getJson<GeoCollection>('/data/airspace.geojson'),
-    getJson<Record<string, WeatherPoint>>('/data/weather-flight.json'),
-    getJson<any>('/data/airplane.json'),
-    getJson<any>('/data/debris-catalogue.json'),
-    getJson<Record<string, any>>('/data/debris-images.json'),
-    getJson<any>('/data/visibility-2014-summary.json'),
-    getJson<any>('/data/drift-buoys.json'),
-    getJson<GeoCollection>('/data/crash-sites.geojson'),
-    getJson<GeoCollection>('/data/crash-context.geojson'),
-    getJson<any>('/data/crash-data.json'),
+    getJson<FlightEventsFile>('data/flight-events.json'),
+    getJson<GeoCollection>('data/radar-traced.geojson'),
+    getJson<GeoCollection>('data/handshake-arcs.geojson'),
+    getJson<GeoCollection>('data/arc7.geojson'),
+    getJson<GeoCollection>('data/arc7-band.geojson'),
+    getJson<GeoCollection>('data/inmarsat-3f1.geojson'),
+    getJson<GeoCollection>('data/atsb-coverage.geojson'),
+    getJson<GeoCollection>('data/oi-2018-coverage.geojson'),
+    getJson<GeoCollection>('data/oi-2018-sites.geojson'),
+    getJson<GeoCollection>('data/oi-2025-zone.geojson'),
+    getJson<GeoCollection>('data/estimates-official.geojson'),
+    getJson<GeoCollection>('data/estimates-independent.geojson'),
+    getJson<GeoCollection>('data/debris.geojson'),
+    getJson<GeoCollection>('data/debris-excluded.geojson'),
+    getJson<GeoCollection>('data/debris-uncertainty.geojson'),
+    getJson<GeoCollection>('data/drift-paths.geojson'),
+    getJson<GeoCollection>('data/ocean-currents.geojson'),
+    getJson<GeoCollection>('data/sea-state-2014.geojson'),
+    getJson<GeoCollection>('data/visibility-2014.geojson'),
+    getJson<GeoCollection>('data/radars-2014.geojson'),
+    getJson<GeoCollection>('data/pings-2014.geojson'),
+    getJson<GeoCollection>('data/airspace.geojson'),
+    getJson<Record<string, WeatherPoint>>('data/weather-flight.json'),
+    getJson<any>('data/airplane.json'),
+    getJson<any>('data/debris-catalogue.json'),
+    getJson<Record<string, any>>('data/debris-images.json'),
+    getJson<any>('data/visibility-2014-summary.json'),
+    getJson<any>('data/drift-buoys.json'),
+    getJson<GeoCollection>('data/crash-sites.geojson'),
+    getJson<GeoCollection>('data/crash-context.geojson'),
+    getJson<any>('data/crash-data.json'),
   ]);
 
   const flight = buildFlightModel(flightFile, radar);
@@ -139,7 +145,7 @@ export async function loadAtlasData(): Promise<AtlasData> {
       positionBasis: p.position_basis,
       source: p.source,
       page: p.page,
-      image: cat && imageIndex[cat.id]?.hosted ? `/images/debris/${cat.id}-full.webp` : undefined,
+      image: cat && imageIndex[cat.id]?.hosted ? assetUrl(`images/debris/${cat.id}-full.webp`) : undefined,
       imageCredit: cat ? imageIndex[cat.id]?.image_credit : undefined,
     });
   }
@@ -159,7 +165,7 @@ export async function loadAtlasData(): Promise<AtlasData> {
       catalogId: c.id,
       catalogue: c,
       source: 'SIR; Malaysian summary of possible debris (30 Dec 2018)',
-      image: imageIndex[c.id]?.hosted ? `/images/debris/${c.id}-full.webp` : undefined,
+      image: imageIndex[c.id]?.hosted ? assetUrl(`images/debris/${c.id}-full.webp`) : undefined,
       imageCredit: imageIndex[c.id]?.image_credit,
       unlocatedNote:
         'Assessed by the Malaysian investigation team, but no find coordinates or precise beach location were published for this piece.',

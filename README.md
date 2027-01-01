@@ -20,7 +20,7 @@ npm run preview   # serve dist/ at http://localhost:4173
 npm run typecheck
 ```
 
-The app is a static single-page site (Vite + React + TypeScript + MapLibre GL JS). It can be deployed to any static host; `dist/` is self-contained apart from the map tiles and glyphs listed below.
+The app is a static single-page site (Vite + React + TypeScript + MapLibre GL JS). It can be deployed to any static host or subfolder; the production build uses relative asset paths, and `dist/` is self-contained apart from the map tiles and glyphs listed below.
 
 ---
 
